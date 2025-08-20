@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Recommendation System</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background-color: #f4f4f4; }
+        .container { width: 50%; margin: auto; background: white; padding: 20px; margin-top: 50px; border-radius: 10px; }
+        input { padding: 10px; width: 80%; border-radius: 5px; border: 1px solid #ccc; }
+        button { padding: 10px 20px; border: none; background-color: #007BFF; color: white; cursor: pointer; border-radius: 5px; }
+        button:hover { background-color: #0056b3; }
+        ul { list-style: none; padding: 0; }
+        li { padding: 10px; background: #eee; margin: 5px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 Movie Recommendation System</h1>
+        <form method="POST">
+            <input type="text" name="movie_name" placeholder="Enter a movie name" required>
+            <button type="submit">Get Recommendations</button>
+        </form>
+
+        {% if recommendations %}
+            <h2>Recommendations for "{{ movie_name }}"</h2>
+            <ul>
+                {% for movie in recommendations %}
+                    <li>{{ movie }}</li>
+                {% endfor %}
+            </ul>
+        {% elif movie_name %}
+            <p>No matches found for "{{ movie_name }}"</p>
+        {% endif %}
+    </div>
+</body>
+</html>
